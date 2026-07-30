@@ -3,7 +3,7 @@ from typing import Literal
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 from github import create_issue_on_github
-from db import insert_action_item
+from db import get_action_item, insert_action_item
 
 
 def update_db(
@@ -92,6 +92,19 @@ def create_github_issue(
     Either way, the outcome is recorded in the database in the same
     call - call this tool exactly once per action item.
     """
+
+    existing = get_action_item(request_id, title)
+    if existing is not None:
+        print(
+            f"[tool:create_github_issue] '{title}' already recorded for "
+            f"request_id={request_id} (status={existing['status']}); skipping."
+        )
+        return {
+            "request_id": request_id,
+            "title": title,
+            "status": "already_recorded",
+            **existing,
+        }
 
     if commitment != "confirmed":
         print(

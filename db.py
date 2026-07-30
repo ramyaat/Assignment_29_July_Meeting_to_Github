@@ -58,6 +58,25 @@ def insert_action_item(
         return cursor.lastrowid
 
 
+def get_action_item(request_id: str, action_title: str) -> dict | None:
+    """Look up a previously recorded action item for this request, if
+    one exists. Used to make processing idempotent across re-runs."""
+
+    with get_connection() as conn:
+        conn.row_factory = sqlite3.Row
+        cursor = conn.execute(
+            """
+            SELECT action_title, owner, commitment, status, reason,
+                   github_issue_number, github_issue_url
+            FROM action_items
+            WHERE request_id = ? AND action_title = ?
+            """,
+            (request_id, action_title)
+        )
+        row = cursor.fetchone()
+        return dict(row) if row else None
+
+
 def get_action_items(request_id: str) -> list[dict]:
     """Fetch all action item records for a request, in the order they
     were recorded."""
