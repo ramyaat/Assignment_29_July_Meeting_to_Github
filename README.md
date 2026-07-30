@@ -89,3 +89,8 @@ This runs the agent against the sample transcript in `main.py`, prints a
 `[tag]`-prefixed log of each workflow step (model calls, tool calls, GitHub
 requests, database writes), prints the final action-item table, and emails
 that table to `OWNER_EMAIL`.
+
+## Testing
+
+The Github issues are created [here](https://github.com/ramyaat/FDE_meeting-action-board/issues?q=is%3Aissue+state%3Aopen)
+
