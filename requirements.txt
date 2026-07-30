@@ -1,0 +1,6 @@
+langchain
+langchain_openrouter
+redis
+python-dotenv
+pydantic
+requests
